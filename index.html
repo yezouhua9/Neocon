@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeoCon Awards Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p>NeoCon market intelligence</p>
+      <h1>获奖产品图库与细分品类分析</h1>
+      <span>从 NeoCon 历年获奖产品里提取品牌、奖项、品类、图片、获奖原因，以及风格、材质、颜色、结构趋势。2026 单独作为参展品牌与新品待披露监控池。</span>
+    </div>
+    <nav>
+      <a href="https://neocon.com/awards/best-of-neocon" target="_blank">Awards</a>
+      <a href="https://neocon.com/exhibitors" target="_blank">2026 Exhibitors</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-switch">
+      <button class="page-tab on" data-page="galleryPage">获奖图库</button>
+      <button class="page-tab" data-page="segmentPage">细分品类分析</button>
+      <button class="page-tab" data-page="monitorPage">2026 参展监控</button>
+    </section>
+
+    <section id="galleryPage" class="page active">
+      <div class="gallery-layout">
+        <aside class="filters gallery-filters" id="galleryFilters">
+          <button id="filterToggle" class="filter-toggle">收起筛选</button>
+          <label><span>搜索</span><input id="q" placeholder="品牌 / 产品 / 设计师 / 展位"></label>
+          <label><span>年份</span><select id="year"></select></label>
+          <label><span>品类</span><select id="cat"></select></label>
+          <label><span>子类别</span><select id="subcat"></select></label>
+          <label><span>奖项</span><select id="award"></select></label>
+          <label><span>品牌</span><select id="brand"></select></label>
+        </aside>
+
+        <div class="gallery-main">
+          <section id="kpis" class="kpis"></section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="head">
+                <h2>趋势矩阵</h2>
+                <div>
+                  <button class="tab on" data-chart="category">品类</button>
+                  <button class="tab" data-chart="award">奖项</button>
+                  <button class="tab" data-chart="brand">品牌</button>
+                </div>
+              </div>
+              <div id="chart"></div>
+            </article>
+            <article class="panel">
+              <h2>竞争判断</h2>
+              <div id="insights"></div>
+            </article>
+          </section>
+
+          <section class="panel trend-panel">
+            <div class="head">
+              <div>
+                <h2>从获奖中反推的趋势</h2>
+                <p>按当前筛选结果动态汇总风格、材质、颜色和结构方向。</p>
+              </div>
+            </div>
+            <div id="trendBoard" class="trend-board"></div>
+          </section>
+
+          <section class="panel products-panel">
+            <div class="head">
+              <div>
+                <h2>历年获奖产品</h2>
+                <p id="count"></p>
+              </div>
+              <button id="tableBtn">切换表格</button>
+            </div>
+            <div id="cards" class="cards"></div>
+            <div id="table" class="hide"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="segmentPage" class="page">
+      <div class="segment-layout">
+        <aside class="filters segment-sidebar" id="segmentFilters">
+          <button id="segmentFilterToggle" class="filter-toggle">收起筛选</button>
+          <label><span>年份</span><select id="segmentYear"></select></label>
+          <label><span>品类</span><select id="segmentCategory"></select></label>
+          <label><span>细分</span><select id="segmentType"></select></label>
+        </aside>
+
+        <div class="segment-main">
+          <section class="panel">
+            <div class="head">
+              <div>
+                <h2>细分品类拆解</h2>
+                <p>按年份观察 desk / seating / storage / table 等细分品类的获奖产品、材质、风格、尺寸、颜色、结构、创新点和差异化。</p>
+              </div>
+            </div>
+            <div id="segmentSummary" class="segment-summary"></div>
+          </section>
+          <section id="segmentGroups" class="segment-groups"></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="monitorPage" class="page">
+      <section class="panel monitor-panel">
+        <div class="head">
+          <div>
+            <h2>2026 参展品牌 / 新品待披露监控</h2>
+            <p>这里不是获奖产品，而是 NeoCon 2026 exhibitor directory。用于盯品牌、展位、官网和后续新品披露。</p>
+          </div>
+          <input id="mq" placeholder="筛选品牌 / 品类">
+        </div>
+        <div id="monitor" class="monitor"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <button id="close">×</button>
+    <div id="detail"></div>
+  </dialog>
+
+  <script src="neocon-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
